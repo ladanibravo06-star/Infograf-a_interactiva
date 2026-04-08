@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografía EDIIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================
+       VARIABLES
+       ========================= */
+    :root {
+      --bg-primary: #050505;
+      --bg-secondary: #0a0a0a;
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255,255,255,0.6);
+      --text-muted: rgba(255,255,255,0.4);
+      --color-principal: #3b82f6;
+      --color-secundario: #00d4aa;
+      --color-acento: #f59e0b;
+      --color-rosa: #f472b6;
+      --color-violeta: #a78bfa;
+      --glass-bg: rgba(255,255,255,0.03);
+      --glass-border: rgba(255,255,255,0.08);
+      --glass-hover-border: rgba(255,255,255,0.15);
+    }
+
+    /* =========================
+       RESET & BASE
+       ========================= */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================
+       FONDO ATMOSFÉRICO
+       ========================= */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-glow .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.07;
+    }
+
+    .bg-glow .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: var(--color-principal);
+      top: -200px;
+      left: -100px;
+      animation: orbFloat1 20s ease-in-out infinite;
+    }
+
+    .bg-glow .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: var(--color-secundario);
+      bottom: -150px;
+      right: -100px;
+      animation: orbFloat2 25s ease-in-out infinite;
+    }
+
+    .bg-glow .orb-3 {
+      width: 400px;
+      height: 400px;
+      background: var(--color-acento);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: orbFloat3 18s ease-in-out infinite;
+    }
+
+    @keyframes orbFloat1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(80px, 60px) scale(1.1); }
+      66% { transform: translate(-40px, 30px) scale(0.95); }
+    }
+    @keyframes orbFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-60px, -40px) scale(1.05); }
+      66% { transform: translate(50px, -70px) scale(0.9); }
+    }
+    @keyframes orbFloat3 {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.05; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.08; }
+    }
+
+    /* =========================
+       GRID DE FONDO
+       ========================= */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-size: 60px 60px;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 20%, transparent 70%);
+    }
+
+    /* =========================
+       CONTENEDOR PRINCIPAL
+       ========================= */
+    .infografia {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 80px 24px 60px;
+    }
+
+    /* =========================
+       HEADER
+       ========================= */
+    .header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-secundario);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-secundario);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,212,170,0.4); }
+      50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(0,212,170,0); }
+    }
+
+    .header h1 {
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .header h1 .gradient-text {
+      background: linear-gradient(135deg, var(--color-secundario), var(--color-principal), var(--color-violeta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header .subtitle {
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    /* =========================
+       LÍNEA VERTICAL CONECTORA
+       ========================= */
+    .timeline-wrapper {
+      position: relative;
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 49px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--glass-border) 80px,
+        var(--glass-border) calc(100% - 80px),
+        transparent
+      );
+    }
+
+    @media (max-width: 640px) {
+      .timeline-line {
+        left: 35px;
+      }
+    }
+
+    /* =========================
+       TARJETAS
+       ========================= */
+    .lista-ediiia {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .lista-ediiia li {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: border-color 0.4s ease, background 0.4s ease, transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .lista-ediiia li::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    /* Color único por tarjeta */
+    .lista-ediiia li:nth-child(1)::before { background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0,212,170,0.06), transparent 40%); }
+    .lista-ediiia li:nth-child(2)::before { background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(59,130,246,0.06), transparent 40%); }
+    .lista-ediiia li:nth-child(3)::before { background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(167,139,250,0.06), transparent 40%); }
+    .lista-ediiia li:nth-child(4)::before { background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(245,158,11,0.06), transparent 40%); }
+    .lista-ediiia li:nth-child(5)::before { background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(244,114,182,0.06), transparent 40%); }
+
+    .lista-ediiia li:hover {
+      border-color: var(--glass-hover-border);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .lista-ediiia li:hover::before {
+      opacity: 1;
+    }
+
+    /* =========================
+       NÚMERO + ICONO
+       ========================= */
+    .icono-wrapper {
+      flex-shrink: 0;
+      position: relative;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icono-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .lista-ediiia li:nth-child(1):hover .icono-ring { border-color: rgba(0,212,170,0.3); box-shadow: 0 0 20px rgba(0,212,170,0.1); }
+    .lista-ediiia li:nth-child(2):hover .icono-ring { border-color: rgba(59,130,246,0.3); box-shadow: 0 0 20px rgba(59,130,246,0.1); }
+    .lista-ediiia li:nth-child(3):hover .icono-ring { border-color: rgba(167,139,250,0.3); box-shadow: 0 0 20px rgba(167,139,250,0.1); }
+    .lista-ediiia li:nth-child(4):hover .icono-ring { border-color: rgba(245,158,11,0.3); box-shadow: 0 0 20px rgba(245,158,11,0.1); }
+    .lista-ediiia li:nth-child(5):hover .icono-ring { border-color: rgba(244,114,182,0.3); box-shadow: 0 0 20px rgba(244,114,182,0.1); }
+
+    .icono {
+      font-size: 22px;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .lista-ediiia li:hover .icono {
+      transform: scale(1.15);
+    }
+
+    .numero {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      z-index: 2;
+      border: 1px solid var(--bg-primary);
+    }
+
+    .lista-ediiia li:nth-child(1) .numero { background: var(--color-secundario); color: #050505; }
+    .lista-ediiia li:nth-child(2) .numero { background: var(--color-principal); color: #050505; }
+    .lista-ediiia li:nth-child(3) .numero { background: var(--color-violeta); color: #050505; }
+    .lista-ediiia li:nth-child(4) .numero { background: var(--color-acento); color: #050505; }
+    .lista-ediiia li:nth-child(5) .numero { background: var(--color-rosa); color: #050505; }
+
+    /* =========================
+       CONTENIDO TEXTO
+       ========================= */
+    .contenido {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .contenido h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      position: relative;
+      display: inline-block;
+    }
+
+    .contenido p {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    /* Línea ondulada decorativa bajo el h3 */
+    .contenido h3::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 4px;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 2 Q8 0 16 2 T32 2 T48 2 T64 2 T80 2 T96 2' stroke='%2300d4aa' fill='transparent' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 100px 4px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .lista-ediiia li:hover .contenido h3::after {
+      opacity: 1;
+      animation: waveSlide 1.5s linear infinite;
+    }
+
+    /* Color de onda por tarjeta */
+    .lista-ediiia li:nth-child(2):hover .contenido h3::after {
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 2 Q8 0 16 2 T32 2 T48 2 T64 2 T80 2 T96 2' stroke='%233b82f6' fill='transparent' stroke-width='1.5'/%3E%3C/svg%3E");
+    }
+    .lista-ediiia li:nth-child(3):hover .contenido h3::after {
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 2 Q8 0 16 2 T32 2 T48 2 T64 2 T80 2 T96 2' stroke='%23a78bfa' fill='transparent' stroke-width='1.5'/%3E%3C/svg%3E");
+    }
+    .lista-ediiia li:nth-child(4):hover .contenido h3::after {
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 2 Q8 0 16 2 T32 2 T48 2 T64 2 T80 2 T96 2' stroke='%23f59e0b' fill='transparent' stroke-width='1.5'/%3E%3C/svg%3E");
+    }
+    .lista-ediiia li:nth-child(5):hover .contenido h3::after {
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 2 Q8 0 16 2 T32 2 T48 2 T64 2 T80 2 T96 2' stroke='%23f472b6' fill='transparent' stroke-width='1.5'/%3E%3C/svg%3E");
+    }
+
+    @keyframes waveSlide {
+      from { background-position: 0 0; }
+      to { background-position: 100px 0; }
+    }
+
+    /* =========================
+       FOOTER
+       ========================= */
+    .footer {
+      margin-top: 72px;
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .footer-divider {
+      width: 40px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-secundario), transparent);
+      margin: 0 auto 20px;
+      border-radius: 2px;
+    }
+
+    .footer p {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.8;
+      letter-spacing: 0.01em;
+    }
+
+    .footer p + p {
+      margin-top: 4px;
+    }
+
+    .footer .author {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* =========================
+       ANIMACIONES DE ENTRADA
+       ========================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1),
+                  transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+    .delay-6 { transition-delay: 0.6s; }
+    .delay-7 { transition-delay: 0.7s; }
+    .delay-8 { transition-delay: 0.8s; }
+
+    /* =========================
+       RESPONSIVE
+       ========================= */
+    @media (max-width: 640px) {
+      .infografia {
+        padding: 48px 16px 40px;
+      }
+      .header {
+        margin-bottom: 48px;
+      }
+      .lista-ediiia li {
+        padding: 20px;
+        gap: 16px;
+      }
+      .icono-wrapper {
+        width: 44px;
+        height: 44px;
+      }
+      .icono {
+        font-size: 18px;
+      }
+      .numero {
+        width: 17px;
+        height: 17px;
+        font-size: 9px;
+        top: -4px;
+        right: -4px;
+      }
+      .contenido h3 {
+        font-size: 15px;
+      }
+      .contenido p {
+        font-size: 14px;
+      }
+      .footer {
+        padding: 24px 16px;
+        margin-top: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo atmosférico -->
+  <div class="bg-glow">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <section class="infografia">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="badge reveal delay-1">
+        <span class="dot"></span>
+        Infografía Educativa
+      </div>
+      <h1 class="reveal delay-2">
+        Top 5: Integración<br><span class="gradient-text">EDIIA en Currículos</span>
+      </h1>
+      <p class="subtitle reveal delay-3">
+        Estrategias clave para incorporar Equidad, Diversidad, Inclusión, Indigeneidad y Accesibilidad en la educación superior.
+      </p>
+    </div>
+
+    <!-- Lista -->
+    <div class="timeline-wrapper">
+      <div class="timeline-line" aria-hidden="true"></div>
+
+      <ul class="lista-ediiia">
+
+        <li class="reveal delay-3">
+          <div class="icono-wrapper">
+            <div class="icono-ring"></div>
+            <div class="icono">🌍</div>
+            <span class="numero">1</span>
+          </div>
+          <div class="contenido">
+            <h3>Integración EDIIA como eje educativo</h3>
+            <p>Incorporar principios de equidad, diversidad, inclusión, indigeneidad y accesibilidad mejora la experiencia de aprendizaje y la hace más representativa.</p>
+          </div>
+        </li>
+
+        <li class="reveal delay-4">
+          <div class="icono-wrapper">
+            <div class="icono-ring"></div>
+            <div class="icono">🗺️</div>
+            <span class="numero">2</span>
+          </div>
+          <div class="contenido">
+            <h3>Mapeo curricular para detectar brechas</h3>
+            <p>El curriculum mapping permite identificar contenidos existentes y áreas de mejora, ofreciendo una visión integral del programa.</p>
+          </div>
+        </li>
+
+        <li class="reveal delay-5">
+          <div class="icono-wrapper">
+            <div class="icono-ring"></div>
+            <div class="icono">👥</div>
+            <span class="numero">3</span>
+          </div>
+          <div class="contenido">
+            <h3>Participación de múltiples actores</h3>
+            <p>La colaboración entre estudiantes, docentes e investigadores reduce sesgos y enriquece el análisis curricular.</p>
+          </div>
+        </li>
+
+        <li class="reveal delay-6">
+          <div class="icono-wrapper">
+            <div class="icono-ring"></div>
+            <div class="icono">📚</div>
+            <span class="numero">4</span>
+          </div>
+          <div class="contenido">
+            <h3>Creación de recursos para docentes</h3>
+            <p>Guías, manuales y encuestas facilitan la implementación de EDIIA y reducen barreras como el tiempo o la falta de conocimiento.</p>
+          </div>
+        </li>
+
+        <li class="reveal delay-7">
+          <div class="icono-wrapper">
+            <div class="icono-ring"></div>
+            <div class="icono">📊</div>
+            <span class="numero">5</span>
+          </div>
+          <div class="contenido">
+            <h3>Evaluación continua del impacto</h3>
+            <p>El uso de encuestas y retroalimentación permite medir resultados y mejorar continuamente la calidad educativa.</p>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer reveal delay-8">
+      <div class="footer-divider"></div>
+      <p>Fuente: Roadmap and Reflections on Expanding Equity, Diversity, Inclusion, Indigeneity, and Accessibility in Pharmacology Curricula — DOI: 10.1002/prp2.70085</p>
+      <p class="author">Diseñado por: Daniela Bravo Alvarado</p>
+    </div>
+
+  </section>
+
+  <script>
+    // ============================
+    // Intersection Observer — reveal on scroll
+    // ============================
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // ============================
+    // Spotlight effect — sigue el mouse
+    // ============================
+    document.querySelectorAll('.lista-ediiia li').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+  </script>
+
+</body>
+</html>
